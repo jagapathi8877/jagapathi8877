@@ -3,7 +3,7 @@ name: Profile dashboard
 on:
   workflow_dispatch:
   schedule:
-    - cron: '38 17 * * *'
+    - cron: '38 * * * *'
   push:
     branches: [main]
     paths:
@@ -25,9 +25,11 @@ jobs:
       - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4.2.2
 
       - name: Refresh public stats, calendar, and project cards
+        id: data
+        continue-on-error: true
         env:
           PROFILE_GITHUB_TOKEN: ${{ github.token }}
-        run: python3 scripts/build_profile.py
+        run: python3 scripts/build_profile.py --strict
 
       - name: Draw the Snake animation
         id: snake
@@ -56,3 +58,9 @@ jobs:
             git commit -m "Refresh profile dashboard"
             git push
           fi
+
+      - name: Report incomplete refresh
+        if: steps.data.outcome == 'failure' || steps.snake.outcome == 'failure'
+        run: |
+          echo "::error::A source could not be refreshed. Its previous verified assets were kept."
+          exit 1

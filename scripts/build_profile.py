@@ -9,11 +9,11 @@ import json
 import os
 from pathlib import Path
 import re
-from urllib.parse import urlencode
 from urllib.request import Request, urlopen
 from xml.etree import ElementTree
 
 from decor import ASSETS, svg
+from github_metrics import draw_metrics
 
 
 ROOT = ASSETS.parent
@@ -69,33 +69,12 @@ def provider_svg(name, url, required=()):
     (ASSETS / f"{name}.svg").write_text(cleaned, encoding="utf-8", newline="\n")
 
 
-def task_widgets():
-    endpoint = "https://github-readme-stats.shion.dev/api"
-    for mode, bg, ink, line in PALETTES:
-        common = {
-            "username": USER, "bg_color": bg[1:], "title_color": ink[1:], "text_color": ink[1:],
-            "border_color": line[1:], "icon_color": "4cab71", "ring_color": "4cab71",
-            "disable_animations": "true",
-        }
-        yield f"stats-{mode}", lambda mode=mode, common=common: provider_svg(
-            f"stats-{mode}", endpoint + "?" + urlencode({
-                **common, "show_icons": "true", "hide_rank": "false",
-                "include_all_commits": "false", "count_private": "false",
-            }), ("Total Stars", "Total PRs"),
-        )
-        yield f"languages-{mode}", lambda mode=mode, common=common: provider_svg(
-            f"languages-{mode}", endpoint + "/top-langs/?" + urlencode({
-                **common, "layout": "compact", "langs_count": 6,
-            }), ("Most Used Languages",),
-        )
-
-
 def task_icons():
     groups = {
-        "web": "react,nextjs,ts,js,html,css",
-        "backend": "fastapi,postgres,supabase,redis,docker",
+        "web": "react,nextjs,ts,js,html,css,tailwind,vite",
+        "backend": "fastapi,postgres,supabase,redis",
         "core": "py,sklearn,kotlin,androidstudio",
-        "tools": "git,github,githubactions,vscode",
+        "tools": "git,github,githubactions,vscode,docker",
     }
     for name, icons in groups.items():
         yield f"tech stack {name}", lambda name=name, icons=icons: provider_svg(
@@ -144,29 +123,32 @@ def calendar_assets():
         levels = ("#24352d", "#205236", "#297a49", "#3caa62", "#67d989") if mode == "dark" else (
             "#e7efe9", "#b5debe", "#77c88e", "#49ab6c", "#297649")
         for week, weekday, day, level in sorted(rows, key=lambda row: (row[1], row[0])):
-            x, y = 103 + week * 12 - weekday * 10, 65 + week * 1.8 + weekday * 8
-            top = y - (level * 7 + 3)
+            x, y = 305 + week * 17.4 - weekday * 36, 301 + week * 5.1 + weekday * 36.5
+            top = y - (level * 28 + 5)
             color = spectrum[min(7, week // 7)] if level else levels[0]
             if mode == "light" and level:
                 color = rgb_tint(color, .91 + level * .062)
-            a, b, c, d = (x, top), (x + 9, top + 1.5), (x + 1, top + 7.5), (x - 8, top + 6)
+            a, b, c, d = (x, top), (x + 14.5, top + 4.25), (x - 16, top + 35), (x - 30.5, top + 30.75)
             blocks.extend((
-                f'<polygon points="{points(d, c, (c[0], y + 7.5), (d[0], y + 6))}" fill="{rgb_tint(color, .65)}"/>',
-                f'<polygon points="{points(b, c, (c[0], y + 7.5), (b[0], y + 1.5))}" fill="{rgb_tint(color, .48)}"/>',
+                f'<polygon points="{points(d, c, (c[0], y + 35), (d[0], y + 30.75))}" fill="{rgb_tint(color, .65)}"/>',
+                f'<polygon points="{points(b, c, (c[0], y + 35), (b[0], y + 4.25))}" fill="{rgb_tint(color, .48)}"/>',
                 f'<polygon points="{points(a, b, c, d)}" fill="{color}"/>',
             ))
             squares.append(
                 f'<rect x="{week * 13 + 10}" y="{weekday * 13 + 10}" width="10" height="10" rx="2" fill="{levels[level]}"/>'
             )
-        svg(f"calendar-{mode}", 774, 250,
-            f'<rect x=".5" y=".5" width="773" height="249" rx="14" fill="{background}" stroke="{line}"/>'
-            f'{"".join(blocks)}<text x="19" y="26" font-size="13" font-weight="700" fill="{ink}">PUBLIC CONTRIBUTIONS</text>'
-            f'<text x="19" y="234" font-size="11" fill="{ink}">{min(r[2] for r in rows):%b %Y} – {max(r[2] for r in rows):%b %Y}</text>'
-            f'<text x="755" y="234" text-anchor="end" font-size="11" fill="{ink}">Block height shows activity</text>')
+        svg(f"calendar-{mode}", 1280, 850,
+            f'<rect x=".5" y=".5" width="1279" height="849" rx="24" fill="{background}" stroke="{line}"/>'
+            f'<text x="55" y="78" font-size="25" font-weight="700" fill="{ink}">PUBLIC CONTRIBUTIONS</text>'
+            f'<text x="55" y="119" font-size="20" fill="{ink}" opacity=".8">{min(r[2] for r in rows):%b %Y} – {max(r[2] for r in rows):%b %Y}</text>'
+            f'{"".join(blocks)}')
         width = (max(r[0] for r in rows) + 1) * 13 + 17
-        svg(f"snake-still-{mode}", width, 111,
+        scale = 842 / width
+        inset_y = (192 - 111 * scale) / 2
+        svg(f"snake-still-{mode}", 880, 192,
             '<title>GitHub contributions, static calendar</title>'
-            f'<rect width="{width}" height="111" rx="9" fill="{background}"/>{"".join(squares)}')
+            f'<rect width="880" height="192" rx="9" fill="{background}"/>'
+            f'<g transform="translate(19 {inset_y:.2f}) scale({scale:.4f})">{"".join(squares)}</g>')
 
 
 def project_cards(project):
@@ -177,20 +159,20 @@ def project_cards(project):
     stars, forks = int(data["stargazers_count"]), int(data["forks_count"])
     for mode, bg, ink, line in PALETTES:
         title = "".join(
-            f'<text x="20" y="{49 + i * 26}" font-size="23" font-weight="750" fill="{ink}">{escape(part)}</text>'
+            f'<text x="18" y="{32 + i * 22}" font-size="21" font-weight="750" fill="{ink}">{escape(part)}</text>'
             for i, part in enumerate(name_lines)
         )
         desc = "".join(
-            f'<text x="20" y="{101 + i * 18}" font-size="14" fill="{ink}" opacity=".88">{escape(part)}</text>'
+            f'<text x="18" y="{72 + i * 17}" font-size="14" fill="{ink}" opacity=".88">{escape(part)}</text>'
             for i, part in enumerate(caption)
         )
-        svg(f"{filename}-{mode}", 410, 170,
-            f'<rect x=".5" y=".5" width="409" height="169" rx="12" fill="{bg}" stroke="{line}"/>'
-            f'<rect x="20" y="17" width="28" height="3" rx="1.5" fill="{accent}"/>'
-            f'<path d="M378 18h11v11m0-11-13 13" fill="none" stroke="{ink}" stroke-width="1.7"/>'
-            f'{title}{desc}<path d="M20 134h370" stroke="{line}"/>'
-            f'<text x="20" y="153" font-size="11" fill="{ink}">{escape(stack)}</text>'
-            f'<text x="389" y="153" text-anchor="end" font-size="11" fill="{ink}">★ {stars} · Forks {forks}</text>')
+        svg(f"{filename}-{mode}", 420, 132,
+            f'<rect x=".5" y=".5" width="419" height="131" rx="10" fill="{bg}" stroke="{line}"/>'
+            f'<rect x="18" y="11" width="24" height="2" rx="1" fill="{accent}"/>'
+            f'<path d="M388 17h11v11m0-11-13 13" fill="none" stroke="{ink}" stroke-width="1.7"/>'
+            f'{title}{desc}<path d="M18 103h384" stroke="{line}"/>'
+            f'<text x="18" y="120" font-size="11" fill="{ink}">{escape(stack)}</text>'
+            f'<text x="400" y="120" text-anchor="end" font-size="11" fill="{ink}">★ {stars} · Forks {forks}</text>')
 
 
 def fmt(value):
@@ -269,8 +251,8 @@ if __name__ == "__main__":
     jobs = [
         ("contribution calendars", calendar_assets),
         ("Codolio statistics", codolio_stats),
+        ("GitHub statistics and languages", lambda: draw_metrics(USER, PALETTES)),
         *((project[0], lambda project=project: project_cards(project)) for project in PROJECTS),
-        *task_widgets(),
     ]
     if "--icons" in os.sys.argv:
         jobs.extend(task_icons())
