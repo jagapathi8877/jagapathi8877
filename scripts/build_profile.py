@@ -106,49 +106,22 @@ def load_weeks():
     ]
 
 
-def points(*pairs):
-    return " ".join(f"{x:g},{y:g}" for x, y in pairs)
-
-
-def rgb_tint(color, factor):
-    values = (int(color[i:i + 2], 16) for i in (1, 3, 5))
-    return "#" + "".join(f"{min(255, round(v * factor)):02x}" for v in values)
-
-
-def calendar_assets():
+def static_snake_calendar():
     rows = load_weeks()
-    spectrum = ("#73bbde", "#5ebfa6", "#79c78a", "#bad181", "#e4c576", "#dfaa78", "#d88a9b", "#ba99d9")
-    for mode, background, ink, line in PALETTES:
-        blocks, squares = [], []
+    for mode, background, _, _ in PALETTES:
         levels = ("#24352d", "#205236", "#297a49", "#3caa62", "#67d989") if mode == "dark" else (
             "#e7efe9", "#b5debe", "#77c88e", "#49ab6c", "#297649")
-        for week, weekday, day, level in sorted(rows, key=lambda row: (row[1], row[0])):
-            x, y = 305 + week * 17.4 - weekday * 36, 301 + week * 5.1 + weekday * 36.5
-            top = y - (level * 28 + 5)
-            color = spectrum[min(7, week // 7)] if level else levels[0]
-            if mode == "light" and level:
-                color = rgb_tint(color, .91 + level * .062)
-            a, b, c, d = (x, top), (x + 14.5, top + 4.25), (x - 16, top + 35), (x - 30.5, top + 30.75)
-            blocks.extend((
-                f'<polygon points="{points(d, c, (c[0], y + 35), (d[0], y + 30.75))}" fill="{rgb_tint(color, .65)}"/>',
-                f'<polygon points="{points(b, c, (c[0], y + 35), (b[0], y + 4.25))}" fill="{rgb_tint(color, .48)}"/>',
-                f'<polygon points="{points(a, b, c, d)}" fill="{color}"/>',
-            ))
-            squares.append(
-                f'<rect x="{week * 13 + 10}" y="{weekday * 13 + 10}" width="10" height="10" rx="2" fill="{levels[level]}"/>'
-            )
-        svg(f"calendar-{mode}", 1280, 850,
-            f'<rect x=".5" y=".5" width="1279" height="849" rx="24" fill="{background}" stroke="{line}"/>'
-            f'<text x="55" y="78" font-size="25" font-weight="700" fill="{ink}">PUBLIC CONTRIBUTIONS</text>'
-            f'<text x="55" y="119" font-size="20" fill="{ink}" opacity=".8">{min(r[2] for r in rows):%b %Y} – {max(r[2] for r in rows):%b %Y}</text>'
-            f'{"".join(blocks)}')
+        squares = "".join(
+            f'<rect x="{week * 13 + 10}" y="{weekday * 13 + 10}" width="10" height="10" rx="2" fill="{levels[level]}"/>'
+            for week, weekday, _, level in rows
+        )
         width = (max(r[0] for r in rows) + 1) * 13 + 17
         scale = 842 / width
         inset_y = (192 - 111 * scale) / 2
         svg(f"snake-still-{mode}", 880, 192,
             '<title>GitHub contributions, static calendar</title>'
             f'<rect width="880" height="192" rx="9" fill="{background}"/>'
-            f'<g transform="translate(19 {inset_y:.2f}) scale({scale:.4f})">{"".join(squares)}</g>')
+            f'<g transform="translate(19 {inset_y:.2f}) scale({scale:.4f})">{squares}</g>')
 
 
 def project_cards(project):
@@ -249,7 +222,7 @@ def run(job):
 if __name__ == "__main__":
     ASSETS.mkdir(exist_ok=True)
     jobs = [
-        ("contribution calendars", calendar_assets),
+        ("static Snake fallback", static_snake_calendar),
         ("Codolio statistics", codolio_stats),
         ("GitHub statistics and languages", lambda: draw_metrics(USER, PALETTES)),
         *((project[0], lambda project=project: project_cards(project)) for project in PROJECTS),

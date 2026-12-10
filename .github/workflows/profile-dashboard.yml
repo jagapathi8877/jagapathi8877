@@ -24,12 +24,26 @@ jobs:
     steps:
       - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4.2.2
 
-      - name: Refresh public stats, calendar, and project cards
+      - name: Refresh public stats, project cards, and static contribution graph
         id: data
         continue-on-error: true
         env:
           PROFILE_GITHUB_TOKEN: ${{ github.token }}
         run: python3 scripts/build_profile.py --strict
+
+      - name: Generate the live 3D contribution model
+        id: three_d
+        continue-on-error: true
+        uses: yoshi389111/github-profile-3d-contrib@7d95e7d4cdc028dd1e1cbd957d65f35efb12ae39 # v0.9.3
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+          USERNAME: ${{ github.repository_owner }}
+
+      - name: Validate and install the 3D contribution model
+        id: install_3d
+        if: steps.three_d.outcome == 'success'
+        continue-on-error: true
+        run: python3 scripts/publish_3d_calendar.py
 
       - name: Draw the Snake animation
         id: snake
@@ -63,7 +77,7 @@ jobs:
           fi
 
       - name: Report incomplete refresh
-        if: steps.data.outcome == 'failure' || steps.snake.outcome == 'failure'
+        if: steps.data.outcome == 'failure' || steps.three_d.outcome == 'failure' || steps.install_3d.outcome == 'failure' || steps.snake.outcome == 'failure'
         run: |
           echo "::error::A source could not be refreshed. Its previous verified assets were kept."
           exit 1

@@ -49,6 +49,8 @@
 
   <a href="https://github.com/jagapathi8877?tab=overview#js-contribution-activity">
     <picture>
+      <source media="(prefers-reduced-motion: reduce) and (prefers-color-scheme: dark)" srcset="assets/live/calendar-still-dark.24f9b7e66d88.svg">
+      <source media="(prefers-reduced-motion: reduce)" srcset="assets/live/calendar-still-light.8f4af6496d4e.svg">
       <source media="(prefers-color-scheme: dark)" srcset="assets/live/calendar-dark.24f9b7e66d88.svg">
       <img src="assets/live/calendar-light.8f4af6496d4e.svg" width="90%" alt="Isometric calendar of my public GitHub contributions">
     </picture>
@@ -176,4 +178,4 @@ LeetCode · 446 easy, 489 medium, 33 hard.
 </details>
 <!-- codolio:end -->
 
-*Public GitHub and Codolio data refresh hourly. [Dashboard refreshes](https://github.com/jagapathi8877/jagapathi8877/actions/workflows/profile-dashboard.yml).*
+*The 3D contribution model, public GitHub stats, and Codolio data refresh hourly. [Dashboard refreshes](https://github.com/jagapathi8877/jagapathi8877/actions/workflows/profile-dashboard.yml).*
