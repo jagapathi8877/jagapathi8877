@@ -1,0 +1,58 @@
+name: Profile dashboard
+
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: '38 17 * * *'
+  push:
+    branches: [main]
+    paths:
+      - '.github/workflows/profile-dashboard.yml'
+      - 'scripts/**'
+
+permissions:
+  contents: write
+
+concurrency:
+  group: profile-dashboard
+
+jobs:
+  refresh:
+    if: github.repository == 'jagapathi8877/jagapathi8877' && github.ref_name == github.event.repository.default_branch
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4.2.2
+
+      - name: Refresh public stats, calendar, and project cards
+        env:
+          PROFILE_GITHUB_TOKEN: ${{ github.token }}
+        run: python3 scripts/build_profile.py
+
+      - name: Draw the Snake animation
+        id: snake
+        continue-on-error: true
+        uses: Platane/snk/svg-only@d8f6715049803e982ee5ff501b6b9b7d5deeb09b # v3.5.0
+        with:
+          github_user_name: jagapathi8877
+          outputs: |
+            /tmp/profile-snake-dark.svg?palette=github-dark&color_snake=%23ffc184&color_dots=%2324352d,%23205236,%23297a49,%233caa62,%2367d989&color_dot_border=transparent
+            /tmp/profile-snake-light.svg?palette=github-light&color_snake=%23904a2a&color_dots=%23e7efe9,%23b5debe,%2377c88e,%2349ab6c,%23297649&color_dot_border=transparent
+
+      - name: Install the Snake assets
+        if: steps.snake.outcome == 'success'
+        run: |
+          test -s /tmp/profile-snake-dark.svg
+          test -s /tmp/profile-snake-light.svg
+          cp /tmp/profile-snake-dark.svg assets/snake-dark.svg
+          cp /tmp/profile-snake-light.svg assets/snake-light.svg
+
+      - name: Save updates
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add README.md assets/
+          if ! git diff --cached --quiet; then
+            git commit -m "Refresh profile dashboard"
+            git push
+          fi

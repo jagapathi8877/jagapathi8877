@@ -1,0 +1,5 @@
+*.md text eol=lf
+*.py text eol=lf
+*.svg text eol=lf
+*.yml text eol=lf
+.gitattributes text eol=lf
