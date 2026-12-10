@@ -1,0 +1,56 @@
+name: Refresh profile visuals
+
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: '37 4 * * 1'
+  push:
+    branches: [main]
+    paths:
+      - '.github/workflows/refresh-profile.yml'
+      - 'scripts/refresh_profile.py'
+
+permissions:
+  contents: write
+
+concurrency:
+  group: refresh-profile-${{ github.repository }}
+
+jobs:
+  refresh:
+    if: github.repository == 'jagapathi8877/jagapathi8877' && github.ref_name == github.event.repository.default_branch
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4.2.2
+
+      - name: Refresh Codolio snapshot and GPRM cards
+        run: python3 scripts/refresh_profile.py
+
+      - name: Render the contribution snake
+        id: snake
+        continue-on-error: true
+        uses: Platane/snk/svg-only@d8f6715049803e982ee5ff501b6b9b7d5deeb09b # v3.5.0
+        with:
+          github_user_name: jagapathi8877
+          outputs: |
+            /tmp/profile-contributions-dark.svg?palette=github-dark&color_snake=%23eeeeee&color_dots=%23252525,%23505050,%23797979,%23adadad,%23dedede&color_dot_border=transparent
+            /tmp/profile-contributions-light.svg?palette=github-light&color_snake=%231b1b1b&color_dots=%23ededed,%23c1c1c1,%239f9f9f,%23707070,%233a3a3a&color_dot_border=transparent
+
+      - name: Stage refreshed assets
+        if: steps.snake.outcome == 'success'
+        run: |
+          test -s /tmp/profile-contributions-dark.svg
+          test -s /tmp/profile-contributions-light.svg
+          cp /tmp/profile-contributions-dark.svg assets/contributions-dark.svg
+          cp /tmp/profile-contributions-light.svg assets/contributions-light.svg
+
+      - name: Commit changes
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add README.md assets/practice-*.svg assets/github-*.svg assets/contributions-*.svg
+          if ! git diff --cached --quiet; then
+            git commit -m "Refresh profile statistics and visuals"
+            git push
+          fi
