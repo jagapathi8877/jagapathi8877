@@ -49,6 +49,9 @@ jobs:
           cp /tmp/profile-snake-dark.svg assets/snake-dark.svg
           cp /tmp/profile-snake-light.svg assets/snake-light.svg
 
+      - name: Version the README image URLs
+        run: python3 scripts/stamp_assets.py
+
       - name: Save updates
         run: |
           git config user.name "github-actions[bot]"
