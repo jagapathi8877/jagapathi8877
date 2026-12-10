@@ -49,18 +49,18 @@
 
   <a href="https://github.com/jagapathi8877?tab=overview#js-contribution-activity">
     <picture>
-      <source media="(prefers-reduced-motion: reduce) and (prefers-color-scheme: dark)" srcset="assets/live/calendar-still-dark.24f9b7e66d88.svg">
-      <source media="(prefers-reduced-motion: reduce)" srcset="assets/live/calendar-still-light.8f4af6496d4e.svg">
-      <source media="(prefers-color-scheme: dark)" srcset="assets/live/calendar-dark.24f9b7e66d88.svg">
-      <img src="assets/live/calendar-light.8f4af6496d4e.svg" width="90%" alt="Isometric calendar of my public GitHub contributions">
+      <source media="(prefers-reduced-motion: reduce) and (prefers-color-scheme: dark)" srcset="assets/live/calendar-still-dark.7552e320cabe.svg">
+      <source media="(prefers-reduced-motion: reduce)" srcset="assets/live/calendar-still-light.168e492192bd.svg">
+      <source media="(prefers-color-scheme: dark)" srcset="assets/live/calendar-dark.5e13e1a59860.svg">
+      <img src="assets/live/calendar-light.862126f96c04.svg" width="90%" alt="Isometric calendar of my public GitHub contributions">
     </picture>
   </a>
 
   <br><br>
 
   <picture>
-    <source media="(prefers-reduced-motion: reduce) and (prefers-color-scheme: dark)" srcset="assets/live/snake-still-dark.9fd4cd5e3f62.svg">
-    <source media="(prefers-reduced-motion: reduce)" srcset="assets/live/snake-still-light.bd4d5d355b38.svg">
+    <source media="(prefers-reduced-motion: reduce) and (prefers-color-scheme: dark)" srcset="assets/live/snake-still-dark.50e7b53ee3d5.svg">
+    <source media="(prefers-reduced-motion: reduce)" srcset="assets/live/snake-still-light.ab8d692fd62d.svg">
     <source media="(prefers-color-scheme: dark)" srcset="assets/live/snake-dark.e3484f89c2da.svg">
     <img src="assets/live/snake-light.cabf51b2c611.svg" width="100%" alt="Snake game drawn from my GitHub contribution calendar">
   </picture>
@@ -79,8 +79,8 @@
     <tr>
       <td width="50%" align="center" valign="top">
         <picture>
-          <source media="(prefers-color-scheme: dark)" srcset="assets/live/stats-dark.8214ac2c61b1.svg">
-          <img src="assets/live/stats-light.b15e510e2199.svg" width="100%" alt="GitHub stars, public commits, pull requests, issues, and repositories">
+          <source media="(prefers-color-scheme: dark)" srcset="assets/live/stats-dark.50bcb2ca4771.svg">
+          <img src="assets/live/stats-light.2a96632addfa.svg" width="100%" alt="GitHub stars, public commits, pull requests, issues, and repositories">
         </picture>
       </td>
       <td width="50%" align="center" valign="top">
