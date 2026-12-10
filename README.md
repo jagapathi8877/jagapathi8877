@@ -77,8 +77,8 @@
     <tr>
       <td width="50%" align="center" valign="top">
         <picture>
-          <source media="(prefers-color-scheme: dark)" srcset="assets/stats-dark.svg?v=b650b223e30f">
-          <img src="assets/stats-light.svg?v=3d4c0ee678bf" width="100%" alt="GitHub stars, public commits, pull requests, issues, and repositories">
+          <source media="(prefers-color-scheme: dark)" srcset="assets/stats-dark.svg?v=967b3e27a13e">
+          <img src="assets/stats-light.svg?v=bd77a273031b" width="100%" alt="GitHub stars, public commits, pull requests, issues, and repositories">
         </picture>
       </td>
       <td width="50%" align="center" valign="top">
