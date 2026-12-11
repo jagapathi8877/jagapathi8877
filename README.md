@@ -49,20 +49,20 @@
 
   <a href="https://github.com/jagapathi8877?tab=overview#js-contribution-activity">
     <picture>
-      <source media="(prefers-reduced-motion: reduce) and (prefers-color-scheme: dark)" srcset="assets/live/calendar-still-dark.339eb8dc6260.svg">
-      <source media="(prefers-reduced-motion: reduce)" srcset="assets/live/calendar-still-light.6151f248414b.svg">
-      <source media="(prefers-color-scheme: dark)" srcset="assets/live/calendar-dark.880d45c7def4.svg">
-      <img src="assets/live/calendar-light.58facaff6f1d.svg" width="90%" alt="Isometric calendar of my public GitHub contributions">
+      <source media="(prefers-reduced-motion: reduce) and (prefers-color-scheme: dark)" srcset="assets/live/calendar-still-dark.ee648466b52b.svg">
+      <source media="(prefers-reduced-motion: reduce)" srcset="assets/live/calendar-still-light.92767eb06521.svg">
+      <source media="(prefers-color-scheme: dark)" srcset="assets/live/calendar-dark.3c8ab88dc9f2.svg">
+      <img src="assets/live/calendar-light.de428d64a8f6.svg" width="90%" alt="Isometric calendar of my public GitHub contributions">
     </picture>
   </a>
 
   <br><br>
 
   <picture>
-    <source media="(prefers-reduced-motion: reduce) and (prefers-color-scheme: dark)" srcset="assets/live/snake-still-dark.37119fdaac16.svg">
-    <source media="(prefers-reduced-motion: reduce)" srcset="assets/live/snake-still-light.32100518fa53.svg">
-    <source media="(prefers-color-scheme: dark)" srcset="assets/live/snake-dark.f6e090dd7fc0.svg">
-    <img src="assets/live/snake-light.e39c1f77232e.svg" width="100%" alt="Snake game drawn from my GitHub contribution calendar">
+    <source media="(prefers-reduced-motion: reduce) and (prefers-color-scheme: dark)" srcset="assets/live/snake-still-dark.84b9b4ec8dd0.svg">
+    <source media="(prefers-reduced-motion: reduce)" srcset="assets/live/snake-still-light.ed6c276ce94c.svg">
+    <source media="(prefers-color-scheme: dark)" srcset="assets/live/snake-dark.380681cfb5cc.svg">
+    <img src="assets/live/snake-light.8528741d5507.svg" width="100%" alt="Snake game drawn from my GitHub contribution calendar">
   </picture>
 
 </div>
@@ -79,14 +79,14 @@
     <tr>
       <td width="50%" align="center" valign="top">
         <picture>
-          <source media="(prefers-color-scheme: dark)" srcset="assets/live/stats-dark.50bcb2ca4771.svg">
-          <img src="assets/live/stats-light.2a96632addfa.svg" width="100%" alt="GitHub stars, public commits, pull requests, issues, and repositories">
+          <source media="(prefers-color-scheme: dark)" srcset="assets/live/stats-dark.fa72aa3ed8d9.svg">
+          <img src="assets/live/stats-light.d51ea7d56bc3.svg" width="100%" alt="GitHub stars, public commits, pull requests, issues, and repositories">
         </picture>
       </td>
       <td width="50%" align="center" valign="top">
         <picture>
-          <source media="(prefers-color-scheme: dark)" srcset="assets/live/languages-dark.348383c342f5.svg">
-          <img src="assets/live/languages-light.b641c8e6bc98.svg" width="100%" alt="Most-used languages in my public GitHub repositories">
+          <source media="(prefers-color-scheme: dark)" srcset="assets/live/languages-dark.c580c21b8134.svg">
+          <img src="assets/live/languages-light.6f7b411c36c8.svg" width="100%" alt="Most-used languages in my public GitHub repositories">
         </picture>
       </td>
     </tr>
@@ -113,8 +113,8 @@
       <td width="50%" align="center">
         <a href="https://github.com/jagapathi8877/Vision-Assistant">
           <picture>
-            <source media="(prefers-color-scheme: dark)" srcset="assets/live/vision-assistant-dark.9d0772927019.svg">
-            <img src="assets/live/vision-assistant-light.d289e89fb069.svg" width="420" alt="Vision Assistant. A voice-controlled camera assistant that describes scenes and reads text aloud.">
+            <source media="(prefers-color-scheme: dark)" srcset="assets/live/vision-assistant-dark.4e40ffb88024.svg">
+            <img src="assets/live/vision-assistant-light.59c1f5ee5c61.svg" width="420" alt="Vision Assistant. A voice-controlled camera assistant that describes scenes and reads text aloud.">
           </picture>
         </a>
       </td>
@@ -131,8 +131,8 @@
       <td width="50%" align="center">
         <a href="https://github.com/jagapathi8877/Harvest-APP">
           <picture>
-            <source media="(prefers-color-scheme: dark)" srcset="assets/live/grainly-dark.3b1bc6d0863e.svg">
-            <img src="assets/live/grainly-light.0848d6e9af57.svg" width="420" alt="Grainly. An offline Android ledger for machine work, billing and payment records.">
+            <source media="(prefers-color-scheme: dark)" srcset="assets/live/grainly-dark.1c29711946d6.svg">
+            <img src="assets/live/grainly-light.805b2fa419d1.svg" width="420" alt="Grainly. An offline Android ledger for machine work, billing and payment records.">
           </picture>
         </a>
       </td>
