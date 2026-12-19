@@ -49,10 +49,10 @@
 
   <a href="https://github.com/jagapathi8877?tab=overview#js-contribution-activity">
     <picture>
-      <source media="(prefers-reduced-motion: reduce) and (prefers-color-scheme: dark)" srcset="assets/live/calendar-still-dark.dab60772e9e8.svg">
-      <source media="(prefers-reduced-motion: reduce)" srcset="assets/live/calendar-still-light.ee22f0245cb5.svg">
-      <source media="(prefers-color-scheme: dark)" srcset="assets/live/calendar-dark.88c8348e6312.svg">
-      <img src="assets/live/calendar-light.d875a39a0c88.svg" width="90%" alt="Isometric calendar of my public GitHub contributions">
+      <source media="(prefers-reduced-motion: reduce) and (prefers-color-scheme: dark)" srcset="assets/live/calendar-still-dark.76a5431f71ca.svg">
+      <source media="(prefers-reduced-motion: reduce)" srcset="assets/live/calendar-still-light.612c12eef997.svg">
+      <source media="(prefers-color-scheme: dark)" srcset="assets/live/calendar-dark.bb9debadc9fe.svg">
+      <img src="assets/live/calendar-light.635adcb4dcd9.svg" width="90%" alt="Isometric calendar of my public GitHub contributions">
     </picture>
   </a>
 
@@ -79,8 +79,8 @@
     <tr>
       <td width="50%" align="center" valign="top">
         <picture>
-          <source media="(prefers-color-scheme: dark)" srcset="assets/live/stats-dark.1ab1c628bded.svg">
-          <img src="assets/live/stats-light.1875e356e501.svg" width="100%" alt="GitHub stars, public commits, pull requests, issues, and repositories">
+          <source media="(prefers-color-scheme: dark)" srcset="assets/live/stats-dark.91163d776b0d.svg">
+          <img src="assets/live/stats-light.1236b74472e2.svg" width="100%" alt="GitHub stars, public commits, pull requests, issues, and repositories">
         </picture>
       </td>
       <td width="50%" align="center" valign="top">
@@ -113,8 +113,8 @@
       <td width="50%" align="center">
         <a href="https://github.com/jagapathi8877/Vision-Assistant">
           <picture>
-            <source media="(prefers-color-scheme: dark)" srcset="assets/live/vision-assistant-dark.4e40ffb88024.svg">
-            <img src="assets/live/vision-assistant-light.59c1f5ee5c61.svg" width="420" alt="Vision Assistant. A voice-controlled camera assistant that describes scenes and reads text aloud.">
+            <source media="(prefers-color-scheme: dark)" srcset="assets/live/vision-assistant-dark.32e5a5c28abf.svg">
+            <img src="assets/live/vision-assistant-light.9328308bb7dd.svg" width="420" alt="Vision Assistant. A voice-controlled camera assistant that describes scenes and reads text aloud.">
           </picture>
         </a>
       </td>
@@ -131,8 +131,8 @@
       <td width="50%" align="center">
         <a href="https://github.com/jagapathi8877/Harvest-APP">
           <picture>
-            <source media="(prefers-color-scheme: dark)" srcset="assets/live/grainly-dark.1c29711946d6.svg">
-            <img src="assets/live/grainly-light.805b2fa419d1.svg" width="420" alt="Grainly. An offline Android ledger for machine work, billing and payment records.">
+            <source media="(prefers-color-scheme: dark)" srcset="assets/live/grainly-dark.96aa21d1836e.svg">
+            <img src="assets/live/grainly-light.0bf99a4aa8ee.svg" width="420" alt="Grainly. An offline Android ledger for machine work, billing and payment records.">
           </picture>
         </a>
       </td>
