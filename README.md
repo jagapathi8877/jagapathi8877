@@ -49,20 +49,20 @@
 
   <a href="https://github.com/jagapathi8877?tab=overview#js-contribution-activity">
     <picture>
-      <source media="(prefers-reduced-motion: reduce) and (prefers-color-scheme: dark)" srcset="assets/live/calendar-still-dark.e542436f6148.svg">
-      <source media="(prefers-reduced-motion: reduce)" srcset="assets/live/calendar-still-light.0c340adc5a30.svg">
-      <source media="(prefers-color-scheme: dark)" srcset="assets/live/calendar-dark.e675d57424a4.svg">
-      <img src="assets/live/calendar-light.fa7b0c509ff9.svg" width="90%" alt="Isometric calendar of my public GitHub contributions">
+      <source media="(prefers-reduced-motion: reduce) and (prefers-color-scheme: dark)" srcset="assets/live/calendar-still-dark.dab60772e9e8.svg">
+      <source media="(prefers-reduced-motion: reduce)" srcset="assets/live/calendar-still-light.ee22f0245cb5.svg">
+      <source media="(prefers-color-scheme: dark)" srcset="assets/live/calendar-dark.88c8348e6312.svg">
+      <img src="assets/live/calendar-light.d875a39a0c88.svg" width="90%" alt="Isometric calendar of my public GitHub contributions">
     </picture>
   </a>
 
   <br><br>
 
   <picture>
-    <source media="(prefers-reduced-motion: reduce) and (prefers-color-scheme: dark)" srcset="assets/live/snake-still-dark.3cca9823519c.svg">
-    <source media="(prefers-reduced-motion: reduce)" srcset="assets/live/snake-still-light.1fa5daf32f0f.svg">
-    <source media="(prefers-color-scheme: dark)" srcset="assets/live/snake-dark.2c8f43553bc2.svg">
-    <img src="assets/live/snake-light.0790cff9ce7a.svg" width="100%" alt="Snake game drawn from my GitHub contribution calendar">
+    <source media="(prefers-reduced-motion: reduce) and (prefers-color-scheme: dark)" srcset="assets/live/snake-still-dark.53ec26147e17.svg">
+    <source media="(prefers-reduced-motion: reduce)" srcset="assets/live/snake-still-light.f82b14d088d8.svg">
+    <source media="(prefers-color-scheme: dark)" srcset="assets/live/snake-dark.01d57e24162c.svg">
+    <img src="assets/live/snake-light.dbb745a2b884.svg" width="100%" alt="Snake game drawn from my GitHub contribution calendar">
   </picture>
 
 </div>
@@ -79,14 +79,14 @@
     <tr>
       <td width="50%" align="center" valign="top">
         <picture>
-          <source media="(prefers-color-scheme: dark)" srcset="assets/live/stats-dark.94898c028d4d.svg">
-          <img src="assets/live/stats-light.942a2c718f2d.svg" width="100%" alt="GitHub stars, public commits, pull requests, issues, and repositories">
+          <source media="(prefers-color-scheme: dark)" srcset="assets/live/stats-dark.1ab1c628bded.svg">
+          <img src="assets/live/stats-light.1875e356e501.svg" width="100%" alt="GitHub stars, public commits, pull requests, issues, and repositories">
         </picture>
       </td>
       <td width="50%" align="center" valign="top">
         <picture>
-          <source media="(prefers-color-scheme: dark)" srcset="assets/live/languages-dark.052f5c667267.svg">
-          <img src="assets/live/languages-light.f7976f597c10.svg" width="100%" alt="Most-used languages in my public GitHub repositories">
+          <source media="(prefers-color-scheme: dark)" srcset="assets/live/languages-dark.10ed383fd44e.svg">
+          <img src="assets/live/languages-light.ef57105893de.svg" width="100%" alt="Most-used languages in my public GitHub repositories">
         </picture>
       </td>
     </tr>
