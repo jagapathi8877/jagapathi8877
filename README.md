@@ -153,7 +153,7 @@
 <!-- codolio:begin -->
 <div align="center">
 
-**1,543 problems solved · 118 contests · 578 active days · 111-day longest streak**
+**1,580 problems solved · 123 contests · 586 active days · 111-day longest streak**
 
 [View my Codolio profile](https://codolio.com/profile/jagapathi8877/problemSolving)
 
@@ -162,18 +162,18 @@
 <details>
 <summary>Problem-solving breakdown</summary>
 
-LeetCode · 446 easy, 489 medium, 33 hard.
+LeetCode · 451 easy, 513 medium, 34 hard.
 
 | Platform | Solved | Contests | Rating | Peak |
 | --- | ---: | ---: | ---: | ---: |
-| LeetCode | 968 | 58 | 1,852 | 1,929 |
-| CodeChef | 403 | 55 | 1,592 | 1,598 |
+| LeetCode | 998 | 61 | 1,887 | 1,929 |
+| CodeChef | 407 | 56 | 1,621 | 1,621 |
 | GeeksforGeeks | 61 | — | — | — |
 | HackerRank | 89 | — | — | — |
-| Codeforces | 22 | 4 | 1,027 | 1,027 |
-| AtCoder | — | 1 | 146 | 146 |
+| Codeforces | 25 | 5 | 1,098 | 1,098 |
+| AtCoder | — | 1 | 149 | 149 |
 
-*Snapshot from 10 December 2026.*
+*Snapshot from 23 December 2026.*
 
 </details>
 <!-- codolio:end -->
