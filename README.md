@@ -49,10 +49,10 @@
 
   <a href="https://github.com/jagapathi8877?tab=overview#js-contribution-activity">
     <picture>
-      <source media="(prefers-reduced-motion: reduce) and (prefers-color-scheme: dark)" srcset="assets/live/calendar-still-dark.47d2c87c0fa6.svg">
-      <source media="(prefers-reduced-motion: reduce)" srcset="assets/live/calendar-still-light.d166b025111b.svg">
-      <source media="(prefers-color-scheme: dark)" srcset="assets/live/calendar-dark.ae296700b640.svg">
-      <img src="assets/live/calendar-light.cd075d77e6e8.svg" width="90%" alt="Isometric calendar of my public GitHub contributions">
+      <source media="(prefers-reduced-motion: reduce) and (prefers-color-scheme: dark)" srcset="assets/live/calendar-still-dark.35741ac03bb0.svg">
+      <source media="(prefers-reduced-motion: reduce)" srcset="assets/live/calendar-still-light.4f859ffc5058.svg">
+      <source media="(prefers-color-scheme: dark)" srcset="assets/live/calendar-dark.4a71c9b22041.svg">
+      <img src="assets/live/calendar-light.1aceff8ce46b.svg" width="90%" alt="Isometric calendar of my public GitHub contributions">
     </picture>
   </a>
 
@@ -79,14 +79,14 @@
     <tr>
       <td width="50%" align="center" valign="top">
         <picture>
-          <source media="(prefers-color-scheme: dark)" srcset="assets/live/stats-dark.570e7ce918a6.svg">
-          <img src="assets/live/stats-light.7ef50f56c4d5.svg" width="100%" alt="GitHub stars, public commits, pull requests, issues, and repositories">
+          <source media="(prefers-color-scheme: dark)" srcset="assets/live/stats-dark.27d2c23f78d3.svg">
+          <img src="assets/live/stats-light.ab3e8ec9c271.svg" width="100%" alt="GitHub stars, public commits, pull requests, issues, and repositories">
         </picture>
       </td>
       <td width="50%" align="center" valign="top">
         <picture>
-          <source media="(prefers-color-scheme: dark)" srcset="assets/live/languages-dark.d316014a459c.svg">
-          <img src="assets/live/languages-light.337bde2283f9.svg" width="100%" alt="Most-used languages in my public GitHub repositories">
+          <source media="(prefers-color-scheme: dark)" srcset="assets/live/languages-dark.51be1395339e.svg">
+          <img src="assets/live/languages-light.335a5282031e.svg" width="100%" alt="Most-used languages in my public GitHub repositories">
         </picture>
       </td>
     </tr>
