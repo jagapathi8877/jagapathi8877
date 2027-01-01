@@ -49,20 +49,20 @@
 
   <a href="https://github.com/jagapathi8877?tab=overview#js-contribution-activity">
     <picture>
-      <source media="(prefers-reduced-motion: reduce) and (prefers-color-scheme: dark)" srcset="assets/live/calendar-still-dark.d4ea676ba107.svg">
-      <source media="(prefers-reduced-motion: reduce)" srcset="assets/live/calendar-still-light.4bf561b565cc.svg">
-      <source media="(prefers-color-scheme: dark)" srcset="assets/live/calendar-dark.dcac1eb66720.svg">
-      <img src="assets/live/calendar-light.6a8eee08f3ea.svg" width="90%" alt="Isometric calendar of my public GitHub contributions">
+      <source media="(prefers-reduced-motion: reduce) and (prefers-color-scheme: dark)" srcset="assets/live/calendar-still-dark.f9790fea0280.svg">
+      <source media="(prefers-reduced-motion: reduce)" srcset="assets/live/calendar-still-light.07ac9fb52607.svg">
+      <source media="(prefers-color-scheme: dark)" srcset="assets/live/calendar-dark.f69ac3a57bc2.svg">
+      <img src="assets/live/calendar-light.90be438e5b0d.svg" width="90%" alt="Isometric calendar of my public GitHub contributions">
     </picture>
   </a>
 
   <br><br>
 
   <picture>
-    <source media="(prefers-reduced-motion: reduce) and (prefers-color-scheme: dark)" srcset="assets/live/snake-still-dark.ebad752be518.svg">
-    <source media="(prefers-reduced-motion: reduce)" srcset="assets/live/snake-still-light.f2b2c7bed9d3.svg">
-    <source media="(prefers-color-scheme: dark)" srcset="assets/live/snake-dark.1c92e6abc451.svg">
-    <img src="assets/live/snake-light.d0bbd4a65f51.svg" width="100%" alt="Snake game drawn from my GitHub contribution calendar">
+    <source media="(prefers-reduced-motion: reduce) and (prefers-color-scheme: dark)" srcset="assets/live/snake-still-dark.82924a5fd4d3.svg">
+    <source media="(prefers-reduced-motion: reduce)" srcset="assets/live/snake-still-light.d91f3665b274.svg">
+    <source media="(prefers-color-scheme: dark)" srcset="assets/live/snake-dark.a196fa8581f1.svg">
+    <img src="assets/live/snake-light.e24f0ea8bea1.svg" width="100%" alt="Snake game drawn from my GitHub contribution calendar">
   </picture>
 
 </div>
